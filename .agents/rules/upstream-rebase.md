@@ -33,10 +33,11 @@ description: Fork branch layout, upstream rebase workflow, and Windows CI invari
   - MSYS2 **`CLANG64`** toolchain (matches official GIMP 3.0 Windows builds; avoids `libgcc_s_seh-1.dll`).
   - **Portable `.zip` only** (plugin folders directly at the ZIP root; no Inno Setup `.exe`).
   - Default Meson options: `-Dbuildtype=release`, `-Dsynth-threaded=true`, `-Dinstall-translations=true`, with `workflow_dispatch` boolean overrides.
-  - Triggers: `workflow_dispatch`, `push` to `windows-ci`, and `push` of `v*` tags (`permissions: contents: write` + `softprops/action-gh-release@v2`).
+  - Triggers: `workflow_dispatch` (manual) and `push` of `v*` tags (`permissions: contents: write` + `softprops/action-gh-release@v2`).
+- **`.github/workflows/ubuntu-build.yaml`**: Intentionally deleted on `windows-ci` (not used in this fork); keep it deleted if upstream modifies it during a rebase.
 - **`po/` i18n script**: Follow the `.agents/rules/windows-i18n-script.md` rule when resolving conflicts or syncing plugin lists.
 
 ## Post-Rebase Verification
 1. Confirm `git log --oneline upstream/resynthesizer3..windows-ci` lists only intended fork commits.
 2. Verify `po/resynthesizer-i18n-install.py` parity with `meson.build` and `po/resynthesizer-i18n-install.sh`.
-3. After pushing `windows-ci`, confirm the **Windows Build** GitHub Action passes, `objdump -p` shows no unexpected GCC runtime DLLs, and staged `.mo` count equals `len(PLUGINS) × count(po/*.po)`.
+3. After pushing `windows-ci`, manually trigger the **Windows Build** GitHub Action via `workflow_dispatch` and confirm it passes, `objdump -p` shows no unexpected GCC runtime DLLs, and staged `.mo` count equals `len(PLUGINS) × count(po/*.po)`.
