@@ -61,7 +61,7 @@ resynthesizer_i18n_languages = [
 # But probably the best we can do given how GIMP does i18n.
 
 # Invoke custom install script passing LIBDIR
-meson.add_install_script('resynthesizer-i18n-install.sh', get_option('libdir'))
+meson.add_install_script('resynthesizer-i18n-install.py', get_option('libdir'))
 
 summary('Installing i18n for plugins:', resynthesizer_plugin_names + 'resynthesizer')
 summary('Installing i18n for languages:', resynthesizer_i18n_languages)
